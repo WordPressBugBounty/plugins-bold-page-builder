@@ -43,15 +43,20 @@ b {
 }
 
 input[type=color], input[type=date], input[type=datetime-local], input[type=datetime], input[type=email], input[type=month], input[type=number], input[type=password], input[type=search], input[type=tel], input[type=text], input[type=time], input[type=url], input[type=week], select, textarea {
-	box-shadow: 0 0 0 transparent;
-	border-radius: 4px;
+	box-shadow: none;
+	border-radius: 5px;
 	border: 1px solid #cfcfcf;
 	background-color: $(darkFontColor);
 	color: #2c3338;
+	outline: none;
+	transition: border-color .2s, box-shadow .2s;
+	&:hover {
+		border-color: $(accentBright);
+	}
 	&:focus, &:focus-visible {
-		border-color: #2c3338;
-		box-shadow: 0 0 0 0px #2271b1;
-		outline: 2px solid transparent;
+		border-color: $(accentColor);
+		box-shadow: 0 0 0 3px rgba(33,150,243,.15);
+		outline: none;
 	}
 }
 
@@ -124,8 +129,9 @@ button, input, select, textarea {
     color: white;
     display: inline-block;
     font-size: 10px;
+	transition: background-color .2s;
 	&:hover {
-		background: #999;
+		background: $(accentColor);
 	}
 	margin-left: 3px;
 	.rtl & {

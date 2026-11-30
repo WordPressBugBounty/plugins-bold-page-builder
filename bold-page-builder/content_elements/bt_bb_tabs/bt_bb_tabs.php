@@ -66,20 +66,36 @@ class bt_bb_tabs extends BT_BB_Element {
 
 		$content = preg_replace( '/data-bb-version="[0-9.]*?" /m', '', $content );
 
-		$content = explode( '%$%', $content );
+		// bt_bb_tab_item joins its header and pane with an unforgeable
+		// per-request separator (see bt_bb_tab_separator()), so splitting on
+		// it can only cut at the boundaries the tab items themselves emitted.
+		// Theme forks of bt_bb_tab_item may still emit the legacy '%$%'. That
+		// string can be typed by an author, including inside an attribute
+		// value, and splitting on it rejoins already-kses'd markup into new
+		// tags; so on that path the reassembled HTML is sanitized again unless
+		// the post author may publish unfiltered HTML.
+		$separator = bt_bb_tab_separator();
+		$legacy = ( strpos( $content, $separator ) === false );
+
+		$content = explode( $legacy ? '%$%' : $separator, $content );
+
+		$header_output = '';
+		for ( $i = 0; $i < count( $content ); $i = $i + 2 ) {
+			$header_output .= $content[ $i ];
+		}
+		$tabs_output = '';
+		for ( $i = 1; $i < count( $content ); $i = $i + 2 ) {
+			$tabs_output .= $content[ $i ];
+		}
+
+		if ( $legacy && ! bt_bb_author_can_unfiltered_html() ) {
+			$header_output = wp_kses_post( $header_output );
+			$tabs_output = wp_kses_post( $tabs_output );
+		}
 
 		$output = '';
-
-		$output .='<ul class="bt_bb_tabs_header">';
-			for ( $i = 0; $i < count( $content ); $i = $i + 2 ) {
-				$output .= $content[ $i ];
-			}
-		$output .='</ul>';
-		$output .='<div class="bt_bb_tabs_tabs">';
-			for ( $i = 1; $i < count( $content ); $i = $i + 2 ) {
-				$output .= $content[ $i ];
-			}
-		$output .='</div>';
+		$output .= '<ul class="bt_bb_tabs_header">' . $header_output . '</ul>';
+		$output .= '<div class="bt_bb_tabs_tabs">' . $tabs_output . '</div>';
 
 		$output = '<div' . $id_attr . ' class="' . esc_attr( implode( ' ', $class ) ) . '"' . $style_attr . ' data-bt-override-class="' . htmlspecialchars( json_encode( $data_override_class, JSON_FORCE_OBJECT ), ENT_QUOTES, 'UTF-8' ) . '">' . $output . '</div>';
 		

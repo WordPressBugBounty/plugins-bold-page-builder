@@ -38,7 +38,9 @@ class bt_bb_tab_item extends BT_BB_Element {
 			<div class="bt_bb_tab_content">' . do_shortcode( $content ) . '</div>
 		</div>';
 		
-		$output .= $output1 . '%$%' . $output2 . '%$%';
+		// Unforgeable per-request separator; see bt_bb_tab_separator().
+		$separator = bt_bb_tab_separator();
+		$output .= $output1 . $separator . $output2 . $separator;
 		
 		$output = apply_filters( 'bt_bb_general_output', $output, $atts );
 		$output = apply_filters( $this->shortcode . '_output', $output, $atts );

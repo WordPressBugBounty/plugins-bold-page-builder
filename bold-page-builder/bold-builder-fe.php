@@ -662,7 +662,7 @@ function bt_bb_fe_head() {
 	$script .= 'window.bt_bb_settings.slug_url = "' . esc_js( $slug_url ) . '";';
 	$script .= 'window.bt_bb_ajax_url = "' . esc_js( admin_url( 'admin-ajax.php' ) ) . '";'; // back. compat.
 	$script .= 'window.bt_bb_fa_url = "' . esc_js( plugins_url( 'css/font-awesome.min.css', __FILE__ ) ) . '";';
-	$script .= 'window.bt_bb_fe_dialog_content_css_url = "' . esc_js( plugins_url( 'css/front_end/fe_dialog_content.crush.css', __FILE__ ) ) . '";';
+	$script .= 'window.bt_bb_fe_dialog_content_css_url = "' . esc_js( add_query_arg( 'ver', BT_BB_VERSION, plugins_url( 'css/front_end/fe_dialog_content.crush.css', __FILE__ ) ) ) . '";';
 	
 	if ( file_exists( get_parent_theme_file_path( '/admin-style.css' ) ) ) {
 		$script .= 'window.bt_bb_fe_dialog_admin_css = "' . esc_js( get_parent_theme_file_uri( 'admin-style.css' ) ) . '";';
@@ -831,6 +831,13 @@ function bt_bb_fe_get_html() {
 			}
 			return $tags;
 		}, 11, 2 );
+		add_filter( 'safecss_filter_attr_allow_css', function( $allow_css, $css_test_string ) {
+			if ( $allow_css ) {
+				return $allow_css;
+			}
+			$css_test_string = preg_replace( '/\b(?:rgba?|hsla?)\(\s*[0-9.,%\s\/deg+-]*\)/i', '', $css_test_string );
+			return 0 === preg_match( '%[\\\(&=}]|/\*%', $css_test_string );
+		}, 10, 2 );
 
 		echo wp_kses_post( $html );
 	}

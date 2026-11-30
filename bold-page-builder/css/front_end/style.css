@@ -480,6 +480,19 @@ body.logged-in.bt_bb_plugin_active:not(.bt_bb_fe_preview_toggle) {
 	line-height: 1.5;
 	padding: .5ch 1ch;
 	pointer-events: all;
+	a {
+		color: inherit;
+		font-weight: inherit;
+		text-decoration: underline;
+		text-decoration-color: rgba(33,150,243,.5);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 2px;
+		transition: color .2s, text-decoration-color .2s;
+		&:hover, &:focus {
+			color: #2196f3;
+			text-decoration-color: #2196f3;
+		}
+	}
 }
 
 body:not(.bt_bb_fe_preview_toggle) .bt_bb_dragging_element {

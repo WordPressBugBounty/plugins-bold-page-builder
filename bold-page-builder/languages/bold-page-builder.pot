@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Bold Page Builder 5.9.12\n"
+"Project-Id-Version: Bold Page Builder 5.9.13\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/trunk\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-10T09:24:55+00:00\n"
+"POT-Creation-Date: 2026-11-30T14:45:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: bold-page-builder\n"
@@ -431,7 +431,7 @@ msgid "bt_bb_tabs"
 msgstr ""
 
 #: bold-builder-fe.php:608
-#: content_elements/bt_bb_tabs/bt_bb_tabs.php:98
+#: content_elements/bt_bb_tabs/bt_bb_tabs.php:114
 msgid "Tabs"
 msgstr ""
 
@@ -492,48 +492,48 @@ msgstr ""
 msgid "Edit Footer"
 msgstr ""
 
-#: bold-builder-fe.php:884
+#: bold-builder-fe.php:891
 #: bold-builder.php:212
 #: bold-builder.php:223
 #: bold-builder.php:1122
 msgid "Edit"
 msgstr ""
 
-#: bold-builder-fe.php:885
+#: bold-builder-fe.php:892
 #: bold-builder.php:213
 msgid "Edit in back-end editor"
 msgstr ""
 
-#: bold-builder-fe.php:885
+#: bold-builder-fe.php:892
 #: bold-builder.php:213
 msgid "(new tab)"
 msgstr ""
 
-#: bold-builder-fe.php:886
+#: bold-builder-fe.php:893
 #: bold-builder.php:214
 msgid "Cut"
 msgstr ""
 
-#: bold-builder-fe.php:887
+#: bold-builder-fe.php:894
 #: bold-builder.php:215
 #: bold-builder.php:1140
 #: bold-builder.php:1210
 msgid "Copy"
 msgstr ""
 
-#: bold-builder-fe.php:888
+#: bold-builder-fe.php:895
 #: bold-builder.php:216
 #: bold-builder.php:1142
-#: bold-builder.php:1713
+#: bold-builder.php:1728
 msgid "Paste"
 msgstr ""
 
-#: bold-builder-fe.php:888
+#: bold-builder-fe.php:895
 #: bold-builder.php:216
 msgid "(above)"
 msgstr ""
 
-#: bold-builder-fe.php:889
+#: bold-builder-fe.php:896
 #: bold-builder.php:217
 #: bold-builder.php:1127
 msgid "Delete"
@@ -552,12 +552,12 @@ msgid "Add Elements"
 msgstr ""
 
 #: bold-builder.php:111
-#: bold-builder.php:1710
+#: bold-builder.php:1725
 msgid "Undo"
 msgstr ""
 
 #: bold-builder.php:112
-#: bold-builder.php:1711
+#: bold-builder.php:1726
 msgid "Redo"
 msgstr ""
 
@@ -602,7 +602,7 @@ msgid "Bold Builder Settings"
 msgstr ""
 
 #: bold-builder.php:865
-#: bold-builder.php:1573
+#: bold-builder.php:1588
 msgid "Bold Builder"
 msgstr ""
 
@@ -732,7 +732,7 @@ msgstr ""
 
 #: bold-builder.php:984
 #: bold-builder.php:1150
-#: bold-builder.php:1718
+#: bold-builder.php:1733
 msgid "Save"
 msgstr ""
 
@@ -803,7 +803,7 @@ msgid "Select Images"
 msgstr ""
 
 #: bold-builder.php:1137
-#: bold-builder.php:1818
+#: bold-builder.php:1833
 msgid "Submit"
 msgstr ""
 
@@ -865,8 +865,8 @@ msgid "General"
 msgstr ""
 
 #: bold-builder.php:1155
-#: bold-builder.php:1704
-#: bold-builder.php:1717
+#: bold-builder.php:1719
+#: bold-builder.php:1732
 msgid "Preview"
 msgstr ""
 
@@ -1053,155 +1053,155 @@ msgstr ""
 msgid "Responsive Override"
 msgstr ""
 
-#: bold-builder.php:1715
+#: bold-builder.php:1730
 msgid "Clipboard Manager"
 msgstr ""
 
-#: bold-builder.php:1986
+#: bold-builder.php:2001
 msgid "Hide element on screens"
 msgstr ""
 
-#: bold-builder.php:1986
+#: bold-builder.php:2001
 msgid "Responsive"
 msgstr ""
 
-#: bold-builder.php:1988
+#: bold-builder.php:2003
 msgid "≤480px"
 msgstr ""
 
-#: bold-builder.php:1989
+#: bold-builder.php:2004
 msgid "481-768px"
 msgstr ""
 
-#: bold-builder.php:1990
+#: bold-builder.php:2005
 msgid "769-992px"
 msgstr ""
 
-#: bold-builder.php:1991
+#: bold-builder.php:2006
 msgid "993-1200px"
 msgstr ""
 
-#: bold-builder.php:1992
+#: bold-builder.php:2007
 msgid "1201-1400px"
 msgstr ""
 
-#: bold-builder.php:1993
+#: bold-builder.php:2008
 msgid ">1400px"
 msgstr ""
 
-#: bold-builder.php:1998
+#: bold-builder.php:2013
 msgid "Publish date"
 msgstr ""
 
-#: bold-builder.php:1998
-#: bold-builder.php:1999
+#: bold-builder.php:2013
+#: bold-builder.php:2014
 msgid "Fill both the date and time"
 msgstr ""
 
-#: bold-builder.php:1998
-#: bold-builder.php:1999
-#: bold-builder.php:2000
-#: bold-builder.php:2001
-#: bold-builder.php:2002
-#: bold-builder.php:2009
+#: bold-builder.php:2013
+#: bold-builder.php:2014
+#: bold-builder.php:2015
+#: bold-builder.php:2016
+#: bold-builder.php:2017
+#: bold-builder.php:2024
 msgid "Custom"
 msgstr ""
 
-#: bold-builder.php:1999
+#: bold-builder.php:2014
 msgid "Expiry date"
 msgstr ""
 
-#: bold-builder.php:2000
+#: bold-builder.php:2015
 msgid "Element ID"
 msgstr ""
 
-#: bold-builder.php:2000
+#: bold-builder.php:2015
 msgid "E.g. myid"
 msgstr ""
 
-#: bold-builder.php:2001
+#: bold-builder.php:2016
 msgid "Extra class name(s)"
 msgstr ""
 
-#: bold-builder.php:2001
+#: bold-builder.php:2016
 msgid "E.g. myclass"
 msgstr ""
 
-#: bold-builder.php:2002
+#: bold-builder.php:2017
 msgid "Inline CSS style"
 msgstr ""
 
-#: bold-builder.php:2002
+#: bold-builder.php:2017
 msgid "E.g. opacity: 0.5;"
 msgstr ""
 
-#: bold-builder.php:2009
+#: bold-builder.php:2024
 #: content_elements/bt_bb_content_slider/bt_bb_content_slider.php:220
 #: content_elements/bt_bb_slider/bt_bb_slider.php:229
 msgid "Animation"
 msgstr ""
 
-#: bold-builder.php:2011
+#: bold-builder.php:2026
 msgid "No Animation"
 msgstr ""
 
-#: bold-builder.php:2012
+#: bold-builder.php:2027
 msgid "Fade In"
 msgstr ""
 
-#: bold-builder.php:2013
+#: bold-builder.php:2028
 msgid "Move Up"
 msgstr ""
 
-#: bold-builder.php:2014
+#: bold-builder.php:2029
 msgid "Move Left"
 msgstr ""
 
-#: bold-builder.php:2015
+#: bold-builder.php:2030
 msgid "Move Right"
 msgstr ""
 
-#: bold-builder.php:2016
+#: bold-builder.php:2031
 msgid "Move Down"
 msgstr ""
 
-#: bold-builder.php:2017
+#: bold-builder.php:2032
 msgid "Zoom In"
 msgstr ""
 
-#: bold-builder.php:2018
+#: bold-builder.php:2033
 msgid "Zoom Out"
 msgstr ""
 
-#: bold-builder.php:2019
+#: bold-builder.php:2034
 msgid "Fade In / Move Up"
 msgstr ""
 
-#: bold-builder.php:2020
+#: bold-builder.php:2035
 msgid "Fade In / Move Left"
 msgstr ""
 
-#: bold-builder.php:2021
+#: bold-builder.php:2036
 msgid "Fade In / Move Right"
 msgstr ""
 
-#: bold-builder.php:2022
+#: bold-builder.php:2037
 msgid "Fade In / Move Down"
 msgstr ""
 
-#: bold-builder.php:2023
+#: bold-builder.php:2038
 msgid "Fade In / Zoom In"
 msgstr ""
 
-#: bold-builder.php:2024
+#: bold-builder.php:2039
 msgid "Fade In / Zoom Out"
 msgstr ""
 
-#: bold-builder.php:2374
+#: bold-builder.php:2418
 msgid "Sorry, you are not allowed to save Price List element."
 msgstr ""
 
-#: bold-builder.php:2377
+#: bold-builder.php:2421
 msgid "Sorry, you are not allowed to save Raw Content element."
 msgstr ""
 
@@ -1222,7 +1222,7 @@ msgstr ""
 #: content_elements/bt_bb_section/bt_bb_section.php:406
 #: content_elements/bt_bb_separator/bt_bb_separator.php:251
 #: content_elements/bt_bb_service/bt_bb_service.php:216
-#: content_elements/bt_bb_tabs/bt_bb_tabs.php:114
+#: content_elements/bt_bb_tabs/bt_bb_tabs.php:130
 msgid "Color scheme"
 msgstr ""
 
@@ -1239,7 +1239,7 @@ msgstr ""
 #: content_elements/bt_bb_section/bt_bb_section.php:406
 #: content_elements/bt_bb_separator/bt_bb_separator.php:251
 #: content_elements/bt_bb_service/bt_bb_service.php:216
-#: content_elements/bt_bb_tabs/bt_bb_tabs.php:114
+#: content_elements/bt_bb_tabs/bt_bb_tabs.php:130
 msgid "Define color schemes in Bold Builder settings or define accent and alternate colors in theme customizer (if avaliable)"
 msgstr ""
 
@@ -1247,7 +1247,7 @@ msgstr ""
 #: content_elements/bt_bb_button/bt_bb_button.php:234
 #: content_elements/bt_bb_icon/bt_bb_icon.php:196
 #: content_elements/bt_bb_progress_bar/bt_bb_progress_bar.php:126
-#: content_elements/bt_bb_tabs/bt_bb_tabs.php:100
+#: content_elements/bt_bb_tabs/bt_bb_tabs.php:116
 msgid "Style"
 msgstr ""
 
@@ -1256,7 +1256,7 @@ msgstr ""
 #: content_elements/bt_bb_icon/bt_bb_icon.php:198
 #: content_elements/bt_bb_progress_bar/bt_bb_progress_bar.php:130
 #: content_elements/bt_bb_service/bt_bb_service.php:204
-#: content_elements/bt_bb_tabs/bt_bb_tabs.php:102
+#: content_elements/bt_bb_tabs/bt_bb_tabs.php:118
 msgid "Outline"
 msgstr ""
 
@@ -1265,13 +1265,13 @@ msgstr ""
 #: content_elements/bt_bb_icon/bt_bb_icon.php:199
 #: content_elements/bt_bb_progress_bar/bt_bb_progress_bar.php:128
 #: content_elements/bt_bb_service/bt_bb_service.php:205
-#: content_elements/bt_bb_tabs/bt_bb_tabs.php:103
+#: content_elements/bt_bb_tabs/bt_bb_tabs.php:119
 msgid "Filled"
 msgstr ""
 
 #: content_elements/bt_bb_accordion/bt_bb_accordion.php:95
 #: content_elements/bt_bb_image/bt_bb_image.php:293
-#: content_elements/bt_bb_tabs/bt_bb_tabs.php:104
+#: content_elements/bt_bb_tabs/bt_bb_tabs.php:120
 msgid "Simple"
 msgstr ""
 
@@ -1282,7 +1282,7 @@ msgstr ""
 #: content_elements/bt_bb_icon/bt_bb_icon.php:203
 #: content_elements/bt_bb_image/bt_bb_image.php:252
 #: content_elements/bt_bb_progress_bar/bt_bb_progress_bar.php:133
-#: content_elements/bt_bb_tabs/bt_bb_tabs.php:107
+#: content_elements/bt_bb_tabs/bt_bb_tabs.php:123
 msgid "Shape"
 msgstr ""
 
@@ -1295,7 +1295,7 @@ msgstr ""
 #: content_elements/bt_bb_latest_posts/bt_bb_latest_posts.php:189
 #: content_elements/bt_bb_progress_bar/bt_bb_progress_bar.php:135
 #: content_elements/bt_bb_service/bt_bb_service.php:212
-#: content_elements/bt_bb_tabs/bt_bb_tabs.php:109
+#: content_elements/bt_bb_tabs/bt_bb_tabs.php:125
 msgid "Square"
 msgstr ""
 
@@ -1305,7 +1305,7 @@ msgstr ""
 #: content_elements/bt_bb_css_post_grid/bt_bb_css_post_grid.php:475
 #: content_elements/bt_bb_image/bt_bb_image.php:255
 #: content_elements/bt_bb_latest_posts/bt_bb_latest_posts.php:190
-#: content_elements/bt_bb_tabs/bt_bb_tabs.php:110
+#: content_elements/bt_bb_tabs/bt_bb_tabs.php:126
 msgid "Soft Rounded"
 msgstr ""
 
@@ -1315,7 +1315,7 @@ msgstr ""
 #: content_elements/bt_bb_css_post_grid/bt_bb_css_post_grid.php:476
 #: content_elements/bt_bb_image/bt_bb_image.php:256
 #: content_elements/bt_bb_latest_posts/bt_bb_latest_posts.php:191
-#: content_elements/bt_bb_tabs/bt_bb_tabs.php:111
+#: content_elements/bt_bb_tabs/bt_bb_tabs.php:127
 msgid "Hard Rounded"
 msgstr ""
 
@@ -1336,7 +1336,7 @@ msgstr ""
 #: content_elements/bt_bb_price_list/bt_bb_price_list.php:100
 #: content_elements/bt_bb_service/bt_bb_service.php:157
 #: content_elements/bt_bb_service/bt_bb_service.php:163
-#: content_elements/bt_bb_tab_item/bt_bb_tab_item.php:57
+#: content_elements/bt_bb_tab_item/bt_bb_tab_item.php:59
 msgid "Title"
 msgstr ""
 
@@ -4061,19 +4061,19 @@ msgstr ""
 msgid "Use lightbox (opens image in full size on click)"
 msgstr ""
 
-#: content_elements/bt_bb_tabs/bt_bb_tabs.php:98
+#: content_elements/bt_bb_tabs/bt_bb_tabs.php:114
 msgid "Tabs container"
 msgstr ""
 
-#: content_elements/bt_bb_tab_item/bt_bb_tab_item.php:55
+#: content_elements/bt_bb_tab_item/bt_bb_tab_item.php:57
 msgid "Tab"
 msgstr ""
 
-#: content_elements/bt_bb_tab_item/bt_bb_tab_item.php:55
+#: content_elements/bt_bb_tab_item/bt_bb_tab_item.php:57
 msgid "Tab item"
 msgstr ""
 
-#: content_elements/bt_bb_tab_item/bt_bb_tab_item.php:57
+#: content_elements/bt_bb_tab_item/bt_bb_tab_item.php:59
 msgid "Add Tab Item title"
 msgstr ""
 

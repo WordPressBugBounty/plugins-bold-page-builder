@@ -1929,10 +1929,14 @@
     display: block;
     position: relative;
     float: right;
+    transition: color .2s;
     }
 .rtl .bt_bb_ro_switch {
     float: left;
     margin-left: 9px;
+    }
+.bt_bb_ro_switch:hover {
+    color: #2196f3 !important;
     }
 .bt_bb_ro_switch:before {
     content: '\e95f';
@@ -2122,9 +2126,6 @@ body.rtl .bt_bb_ro_switch:after {
 .rtl .bt_bb_dialog_item select {
     background: #fff url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%23555%22%2F%3E%3C%2Fsvg%3E") no-repeat left 5px top 55%;
     }
-.bt_bb_dialog_item select:hover {
-    color: #2271b1;
-    }
 .bt_bb_dialog_item[data-param_name="publish_datetime"],
 .bt_bb_dialog_item[data-param_name="expiry_datetime"] {
     flex: 0 0 50%;
@@ -2282,14 +2283,11 @@ body.rtl .bt_bb_ro_switch:after {
     opacity: 0;
     }
 .bt_bb_iconpicker .bt_bb_iconpicker_select .bt_bb_iconpicker_clear {
-    flex-basis: 24px;
+    flex: 0 0 20px;
+    align-self: center;
+    margin-inline-end: -8px;
     z-index: 2;
-    color: #395f9f;
     display: none;
-    font-style: normal;
-    }
-.bt_bb_iconpicker .bt_bb_iconpicker_select .bt_bb_iconpicker_clear:hover {
-    background-color: rgba(0,0,0,.05);
     }
 .bt_bb_iconpicker .bt_bb_iconpicker_select .bt_bb_icon_preview {
     display: inline-block;
@@ -2381,6 +2379,233 @@ body.rtl .bt_bb_ro_switch:after {
     line-height: 0;
     font-size: .9em;
     font-family: inherit;
+    }
+
+/* Description links */
+.bt_bb_dialog_item .bt_bb_param_desc a {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(33,150,243,.5);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: color .2s,text-decoration-color .2s;
+    }
+.bt_bb_dialog_item .bt_bb_param_desc a:hover,
+.bt_bb_dialog_item .bt_bb_param_desc a:focus {
+    color: #2196f3;
+    text-decoration-color: #2196f3;
+    box-shadow: none;
+    }
+
+/* Fields */
+#bt_bb_dialog .bt_bb_dialog_item select:not(.bt_bb_ai_mode),
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item select:not(.bt_bb_ai_mode),
+#bt_bb_dialog .bt_bb_dialog_item textarea,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item textarea,
+#bt_bb_dialog .bt_bb_dialog_item input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"]):not([type="hidden"]):not([type="file"]),
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"]):not([type="hidden"]):not([type="file"]),
+#bt_bb_dialog .bt_bb_dialog_item .bt_bb_iconpicker .bt_bb_iconpicker_select,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item .bt_bb_iconpicker .bt_bb_iconpicker_select {
+    color: #2c3338;
+    border: 1px solid #cfcfcf;
+    border-radius: 5px;
+    box-shadow: none;
+    outline: none;
+    transition: border-color .2s,box-shadow .2s;
+    }
+#bt_bb_dialog .bt_bb_dialog_item select:not(.bt_bb_ai_mode):hover,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item select:not(.bt_bb_ai_mode):hover,
+#bt_bb_dialog .bt_bb_dialog_item textarea:hover,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item textarea:hover,
+#bt_bb_dialog .bt_bb_dialog_item input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"]):not([type="hidden"]):not([type="file"]):hover,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"]):not([type="hidden"]):not([type="file"]):hover,
+#bt_bb_dialog .bt_bb_dialog_item .bt_bb_iconpicker .bt_bb_iconpicker_select:hover,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item .bt_bb_iconpicker .bt_bb_iconpicker_select:hover {
+    color: #2c3338;
+    border-color: #38a1f4;
+    }
+#bt_bb_dialog .bt_bb_dialog_item select:not(.bt_bb_ai_mode):focus,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item select:not(.bt_bb_ai_mode):focus,
+#bt_bb_dialog .bt_bb_dialog_item textarea:focus,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item textarea:focus,
+#bt_bb_dialog .bt_bb_dialog_item input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"]):not([type="hidden"]):not([type="file"]):focus,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"]):not([type="hidden"]):not([type="file"]):focus {
+    color: #2c3338;
+    border-color: #2196f3;
+    box-shadow: 0 0 0 3px rgba(33,150,243,.15);
+    outline: none;
+    }
+#bt_bb_dialog .bt_bb_dialog_item input[type="checkbox"],
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item input[type="checkbox"] {
+    -webkit-appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    padding: 0;
+    background: #fff no-repeat center / 12px 12px;
+    border: 1px solid #cfcfcf;
+    border-radius: 4px;
+    box-shadow: none;
+    outline: none;
+    cursor: pointer;
+    transition: border-color .2s,background-color .2s,box-shadow .2s;
+    }
+#bt_bb_dialog .bt_bb_dialog_item input[type="checkbox"]:before,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item input[type="checkbox"]:before {
+    content: none !important;
+    }
+#bt_bb_dialog .bt_bb_dialog_item input[type="checkbox"]:hover,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item input[type="checkbox"]:hover {
+    border-color: #38a1f4;
+    }
+#bt_bb_dialog .bt_bb_dialog_item input[type="checkbox"]:focus,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item input[type="checkbox"]:focus {
+    border-color: #2196f3;
+    box-shadow: 0 0 0 3px rgba(33,150,243,.15);
+    }
+#bt_bb_dialog .bt_bb_dialog_item input[type="checkbox"]:checked,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item input[type="checkbox"]:checked {
+    background-color: #2196f3;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-4.8' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    border-color: #2196f3;
+    }
+#bt_bb_dialog .bt_bb_dialog_item input[type="checkbox"]:checked:hover,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item input[type="checkbox"]:checked:hover {
+    background-color: #0367B4;
+    border-color: #0367B4;
+    }
+#bt_bb_dialog .bt_bb_dialog_item label:hover input[type="checkbox"]:not(:checked),
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item label:hover input[type="checkbox"]:not(:checked) {
+    border-color: #38a1f4;
+    }
+
+/* Select list */
+@supports (appearance: base-select) {
+#bt_bb_dialog .bt_bb_dialog_item select:not([multiple]):not([size]),
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item select:not([multiple]):not([size]) {
+    appearance: base-select;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    overflow: hidden;
+    }
+#bt_bb_dialog .bt_bb_dialog_item select:not([multiple]):not([size]) > button,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item select:not([multiple]):not([size]) > button {
+    all: unset;
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    }
+#bt_bb_dialog .bt_bb_dialog_item select:not([multiple]):not([size]) selectedcontent,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item select:not([multiple]):not([size]) selectedcontent {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    }
+#bt_bb_dialog .bt_bb_dialog_item select:not([multiple]):not([size])::picker-icon,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item select:not([multiple]):not([size])::picker-icon {
+    display: none;
+    }
+#bt_bb_dialog .bt_bb_dialog_item select:not([multiple]):not([size])::picker(select),
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item select:not([multiple]):not([size])::picker(select) {
+    appearance: base-select;
+    margin-block: 4px;
+    padding: 4px;
+    max-block-size: 320px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+    }
+#bt_bb_dialog .bt_bb_dialog_item select:not([multiple]):not([size]) option,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item select:not([multiple]):not([size]) option {
+    padding: 6px 10px;
+    border-radius: 4px;
+    color: #2c3338;
+    font-size: 13px;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background-color .15s,color .15s;
+    }
+#bt_bb_dialog .bt_bb_dialog_item select:not([multiple]):not([size]) option::checkmark,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item select:not([multiple]):not([size]) option::checkmark {
+    display: none;
+    }
+#bt_bb_dialog .bt_bb_dialog_item select:not([multiple]):not([size]) option:hover,
+#bt_bb_dialog .bt_bb_dialog_item select:not([multiple]):not([size]) option:focus-visible,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item select:not([multiple]):not([size]) option:hover,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item select:not([multiple]):not([size]) option:focus-visible {
+    background-color: #d4e7f6;
+    color: #2196f3;
+    outline: none;
+    }
+#bt_bb_dialog .bt_bb_dialog_item select:not([multiple]):not([size]) option:checked,
+#bt_bb_fe_dialog_content_wrapper .bt_bb_dialog_item select:not([multiple]):not([size]) option:checked {
+    background-color: #2196f3;
+    color: #fff;
+    }
+}
+
+/* Clear */
+.bt_bb_select_clear_wrap {
+    position: relative;
+    display: flow-root;
+    flex: 1 1 auto;
+    min-width: 0;
+    }
+.bt_bb_select_clear_wrap select {
+    padding-inline-end: 48px !important;
+    }
+.bt_bb_select_clear {
+    position: absolute;
+    top: .5em;
+    bottom: 0;
+    inset-inline-end: 26px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    }
+.bt_bb_select_clear_wrap:has(> .bt_bb_select_clear[style*="none"]) select {
+    padding-inline-end: 24px !important;
+    }
+.bt_bb_responsive_override .bt_bb_select_clear_wrap select {
+    padding-inline-start: 6px !important;
+    padding-inline-end: 40px !important;
+    }
+.bt_bb_responsive_override .bt_bb_select_clear_wrap .bt_bb_select_clear {
+    inset-inline-end: 21px;
+    }
+.bt_bb_responsive_override .bt_bb_select_clear_wrap .bt_bb_select_clear i {
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    }
+.bt_bb_responsive_override .bt_bb_select_clear_wrap:has(> .bt_bb_select_clear[style*="none"]) select {
+    padding-inline-end: 24px !important;
+    }
+.bt_bb_select_clear i,
+.bt_bb_iconpicker .bt_bb_iconpicker_select i.bt_bb_iconpicker_clear {
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-style: normal;
+    text-align: center !important;
+    color: #8c8f94;
+    transition: background-color .2s,color .2s;
+    }
+.bt_bb_select_clear:hover i,
+.bt_bb_iconpicker .bt_bb_iconpicker_select i.bt_bb_iconpicker_clear:hover {
+    background-color: #d4e7f6;
+    color: #2196f3;
     }
 ul.menu .bt_bb_iconpicker_widget_container {
     margin-top: 0;
@@ -2887,13 +3112,48 @@ ul.menu .bt_bb_iconpicker .bt_bb_iconpicker_select {
     font-size: inherit;
     min-height: 2.88em;
     }
+.bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_prev_button,
+.bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_next_button {
+    width: 2.88em;
+    height: 2.88em;
+    min-height: 2.88em;
+    padding: 0;
+    font-size: 18px;
+    line-height: 1;
+    color: #2c3338;
+    background: #fff;
+    border: 1px solid #cfcfcf;
+    border-radius: 5px;
+    box-shadow: none;
+    cursor: pointer;
+    transition: border-color .2s,color .2s;
+    }
+.bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_prev_button:hover:not(:disabled),
+.bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_next_button:hover:not(:disabled) {
+    color: #2196f3;
+    background: #fff;
+    border-color: #38a1f4;
+    }
+.bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_prev_button:disabled,
+.bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_prev_button:disabled:hover,
+.bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_next_button:disabled,
+.bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_next_button:disabled:hover {
+    color: #b2b2b2 !important;
+    background: #fff !important;
+    border-color: #e0e0e0 !important;
+    cursor: default;
+    }
 .bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_prev_button {
     order: 0;
-    margin-right: 5px;
+    margin-right: 6px;
     }
 .bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_counter {
     order: 1;
-    margin-right: 5px;
+    margin-right: 6px;
+    min-width: 2.2em;
+    text-align: center;
+    font-size: 12px;
+    color: #777;
     }
 .bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_next_button {
     order: 2;
@@ -2901,24 +3161,31 @@ ul.menu .bt_bb_iconpicker .bt_bb_iconpicker_select {
     }
 .bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_mode {
     order: 3;
+    height: 2.88em;
     color: #fff;
-    background: #449df4;
+    background-color: #2196f3;
     margin-top: 0;
-    max-width: 98px;
+    max-width: 110px;
+    padding: 0 2.2em 0 1em;
     border: none;
-    transition: all 270ms ease;
+    border-right: 1px solid rgba(255,255,255,.35) !important;
+    border-radius: 5px 0 0 5px;
+    transition: background-color .2s;
     background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjxzdmcKICAgd2lkdGg9IjIwMCIKICAgaGVpZ2h0PSIxMDAiCiAgIHZpZXdCb3g9Ii05OS41IDAuNSAyMDAgMTAwIgogICB2ZXJzaW9uPSIxLjEiCiAgIGlkPSJzdmcxMDY0IgogICBzb2RpcG9kaTpkb2NuYW1lPSJzZWxlY3QtYXJyb3cuc3ZnIgogICBpbmtzY2FwZTp2ZXJzaW9uPSIxLjIgKGRjMmFlZGFmMDMsIDIwMjItMDUtMTUpIgogICB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIKICAgeG1sbnM6c29kaXBvZGk9Imh0dHA6Ly9zb2RpcG9kaS5zb3VyY2Vmb3JnZS5uZXQvRFREL3NvZGlwb2RpLTAuZHRkIgogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHhtbG5zOnN2Zz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxkZWZzCiAgICAgaWQ9ImRlZnMxMDY4IiAvPgogIDxzb2RpcG9kaTpuYW1lZHZpZXcKICAgICBpZD0ibmFtZWR2aWV3MTA2NiIKICAgICBwYWdlY29sb3I9IiNmZmZmZmYiCiAgICAgYm9yZGVyY29sb3I9IiMwMDAwMDAiCiAgICAgYm9yZGVyb3BhY2l0eT0iMC4yNSIKICAgICBpbmtzY2FwZTpzaG93cGFnZXNoYWRvdz0iMiIKICAgICBpbmtzY2FwZTpwYWdlb3BhY2l0eT0iMC4wIgogICAgIGlua3NjYXBlOnBhZ2VjaGVja2VyYm9hcmQ9IjAiCiAgICAgaW5rc2NhcGU6ZGVza2NvbG9yPSIjZDFkMWQxIgogICAgIHNob3dncmlkPSJmYWxzZSIKICAgICBpbmtzY2FwZTp6b29tPSIyLjU2MjUiCiAgICAgaW5rc2NhcGU6Y3g9IjEyNS44NTM2NiIKICAgICBpbmtzY2FwZTpjeT0iOTkuOTAyNDM5IgogICAgIGlua3NjYXBlOndpbmRvdy13aWR0aD0iMTQ0MCIKICAgICBpbmtzY2FwZTp3aW5kb3ctaGVpZ2h0PSI4MzciCiAgICAgaW5rc2NhcGU6d2luZG93LXg9Ii04IgogICAgIGlua3NjYXBlOndpbmRvdy15PSItOCIKICAgICBpbmtzY2FwZTp3aW5kb3ctbWF4aW1pemVkPSIxIgogICAgIGlua3NjYXBlOmN1cnJlbnQtbGF5ZXI9InN2ZzEwNjQiIC8+CiAgPHBhdGgKICAgICBmaWxsPSIjNDQ0IgogICAgIGQ9Im0gMjYuMjk4NzgsMjYuMDkwMjQ0IGMgMCwxLjYgLTAuNjEyLDMuMiAtMS44MjUsNC40MjUgbCAtNTQuNDI1LDU0LjQyNDk5NSAtNTQuNDI1LC01NC40MjQ5OTUgYyAtMi40MzgsLTIuNDM4IC0yLjQzOCwtNi40IDAsLTguODM3IDIuNDM4LC0yLjQzNyA2LjQsLTIuNDM4IDguODM3LDAgbCA0NS41ODgsNDUuNTczOTk1IDQ1LjU3NSwtNDUuNTc0OTk1IGEgNi4yNTMsNi4yNTMgMCAwIDEgOC44MzcsMCA2LjIzLDYuMjMgMCAwIDEgMS44MzgsNC40MTMgeiIKICAgICBpZD0icGF0aDEwNjIiCiAgICAgc3R5bGU9ImZpbGw6I2ZmZmZmZjtmaWxsLW9wYWNpdHk6MSIgLz4KPC9zdmc+Cg==");
     background-blend-mode: initial;
     display: block;
     float: right;
     cursor: pointer;
     background-repeat: no-repeat;
-    background-position: 80px;
-    background-size: 16px;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-    border: none !important;
+    background-position: right .8em center;
+    background-size: 14px;
     box-shadow: none !important;
+    }
+.bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_mode:hover,
+.bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_mode:focus {
+    color: #fff;
+    background-color: #0367B4;
+    outline: none;
     }
 .bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_mode option {
     background: white;
@@ -2926,20 +3193,29 @@ ul.menu .bt_bb_iconpicker .bt_bb_iconpicker_select {
     }
 .bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_regenerate_button {
     font-size: 13px;
+    font-weight: 600;
     font-family: inherit;
     text-transform: uppercase;
-    flex-basis: 100%;
+    flex: 0 0 auto;
     order: 4;
-    max-width: 40px;
+    height: 2.88em;
+    min-width: 3.4em;
+    padding: 0 1em;
+    margin: 0;
     border: none;
+    border-radius: 0 5px 5px 0;
+    box-shadow: none;
     color: #fff;
     background: #2196f3;
-    transition: all 270ms ease;
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
+    cursor: pointer;
+    transition: background-color .2s;
     }
-.bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_regenerate_button:hover {
-    background: #ff7f00;
+.bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_regenerate_button:hover,
+.bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_regenerate_button:focus {
+    color: #fff;
+    background: #0367B4;
+    box-shadow: none;
+    outline: none;
     }
 .bt_bb_dialog_item[data-type="ai_prompt"] .bt_bb_dialog_item_inner.bt_bb_dialog_item_inner_ai_buttons .bt_bb_ai_regenerate_button.bt_bb_ai_regenerate_button_loading {
     opacity: .5;

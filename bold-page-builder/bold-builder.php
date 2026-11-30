@@ -3,7 +3,7 @@
 /**
  * Plugin Name: Bold Page Builder
  * Description: WordPress page builder.
- * Version: 5.9.12
+ * Version: 5.9.13
  * Author: BoldThemes
  * Author URI: https://www.bold-themes.com
  * License: GPL v2 or later
@@ -14,7 +14,7 @@
 defined( 'ABSPATH' ) || exit;
 
 // VERSION --------------------------------------------------------- \\
-define( 'BT_BB_VERSION', '5.9.12' );
+define( 'BT_BB_VERSION', '5.9.13' );
 // VERSION --------------------------------------------------------- \\
  
 define( 'BT_BB_FEATURE_ADD_ELEMENTS', true );
@@ -1356,6 +1356,21 @@ function bt_bb_remove_params( $base, $params ) {
 	add_filter( 'bt_bb_elements', array( $proxy, 'remove_params' ) );
 }
 
+function bt_bb_dropdown_clear( $elements ) {
+	foreach ( $elements as $base => $element ) {
+		if ( ! isset( $element['params'] ) || ! is_array( $element['params'] ) ) {
+			continue;
+		}
+		foreach ( $element['params'] as $i => $param ) {
+			if ( isset( $param['type'] ) && $param['type'] == 'dropdown' && ! isset( $param['clear'] ) ) {
+				$elements[ $base ]['params'][ $i ]['clear'] = true;
+			}
+		}
+	}
+	return $elements;
+}
+add_filter( 'bt_bb_elements', 'bt_bb_dropdown_clear', 1000 );
+
 global $bt_bb_root_base;
 $bt_bb_root_base = array();
 
@@ -2301,6 +2316,35 @@ function bt_bb_honor_ssl_for_attachments( $url ) {
 	$http = site_url( FALSE, 'http' );
 	$https = site_url( FALSE, 'https' );
 	return ( isset( $_SERVER['HTTPS'] ) && sanitize_text_field( wp_unslash( $_SERVER['HTTPS'] ) ) === 'on' ) ? str_replace( $http, $https, $url ) : $url;
+}
+
+/**
+ * Returns the separator bt_bb_tab_item places between its header and pane
+ * fragments, and bt_bb_tabs splits on.
+ *
+ * The separator used to be the literal '%$%', which authors can type, so a
+ * Contributor could put one inside an attribute value and have bt_bb_tabs
+ * cut the already-kses'd markup apart and rejoin it into a live attribute.
+ * The value is now an HTML comment carrying a random token generated once
+ * per request: it can never be present in stored content, and because it
+ * starts with '<' any attribute escaping applied to it (esc_attr,
+ * wp_kses_one_attr in do_shortcodes_in_html_tags) breaks it, so it can only
+ * split at tag boundaries. It contains no whitespace, so the bt_bb_version
+ * output filter cannot insert into it.
+ *
+ * Theme forks of bt_bb_tab_item should emit this value; forks that still
+ * emit '%$%' are handled by the sanitized legacy path in bt_bb_tabs.
+ *
+ * @return string
+ */
+if ( ! function_exists( 'bt_bb_tab_separator' ) ) {
+	function bt_bb_tab_separator() {
+		static $separator = NULL;
+		if ( NULL === $separator ) {
+			$separator = '<!--bt_bb_tab_' . bin2hex( random_bytes( 16 ) ) . '-->';
+		}
+		return $separator;
+	}
 }
 
 /**

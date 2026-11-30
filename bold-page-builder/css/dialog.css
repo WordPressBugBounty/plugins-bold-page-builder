@@ -927,9 +927,13 @@
     display: block;
 	position: relative;
     float: right;
+	transition: color .2s;
 	.rtl & {
 		float: left;
 		margin-left: 9px;
+	}
+	&:hover {
+		color: $(accentColor) !important;
 	}
 }
 

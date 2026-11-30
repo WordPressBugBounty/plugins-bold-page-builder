@@ -3,7 +3,7 @@ Contributors: boldthemes
 Tags: wordpress page builder, drag and drop, editor, page builder, site builder
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 5.9.12
+Stable tag: 5.9.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -139,6 +139,10 @@ Please report security bugs found in the source code of the Bold Page Builder pl
 8. Bold Page Builder - Settings
 
 == Changelog ==
+
+= 5.9.13 =
+* Security: the Tabs element no longer splits its tabs apart on a character sequence an author can type, preventing a stored XSS where that sequence placed inside an HTML attribute made the tabs reassemble filtered markup into a working script that ran for every visitor to the page (authenticated, content-editing users) — reported by Patchstack. Tabs built by themes that still use the old format are filtered again after reassembly when the post author may not post unfiltered HTML.
+* Improvement: refreshed editor dialog controls — dropdown settings now have a clear (x) button, and fields, selects, the icon picker and dialog buttons are restyled in both the back-end and front-end editors. The front-end editor preview now keeps rgba() background colors on columns and sections after an edit, and its dialog styles refresh after an update.
 
 = 5.9.12 =
 * Security: the Google Maps element's static image map now builds its image address from numeric coordinates and encoded values instead of writing location and style values into page markup, preventing a stored XSS where a crafted latitude, marker icon or style value ran script for every visitor to the page (authenticated, content-editing users) — reported by Patchstack.
