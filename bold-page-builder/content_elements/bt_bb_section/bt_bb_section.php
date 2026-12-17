@@ -213,9 +213,17 @@ class bt_bb_section extends BT_BB_Element {
 			// bt_bb_build_yt_player_property() in content_elements_misc/misc.php.
 			$background_video_attr = ' ' . 'data-property="' . bt_bb_build_yt_player_property( $background_video_yt, '#' . $el_id, $yt_video_settings, $yt_video_overrides ) . '"';
 			
-			$video_html .= '<div class="' . $this->prefix . 'background_video_yt_inner" ' . $background_video_attr . ' ></div>';
+			// The footer script starts the player on this one div and nothing else. It
+			// used to look for the class below #el_id, but both are values an author can
+			// write into the post by hand, together with a data-property of their own that
+			// never went through bt_bb_build_yt_player_property(). The id is random per
+			// render so post content cannot carry it; do not replace it with a class, a
+			// counter or a selector relative to the section.
+			$yt_player_id = 'bt_bb_yt_' . bin2hex( random_bytes( 16 ) );
+
+			$video_html .= '<div id="' . esc_attr( $yt_player_id ) . '" class="' . esc_attr( $this->prefix . 'background_video_yt_inner' ) . '" ' . $background_video_attr . ' ></div>';
 			
-			$proxy = new BT_BB_YT_Video_Proxy( $this->prefix, $el_id );
+			$proxy = new BT_BB_YT_Video_Proxy( $yt_player_id );
 			add_action( 'wp_footer', array( $proxy, 'js_init' ) );
 
 		} else if ( ( $background_video_mp4 != '' || $background_video_ogg != '' || $background_video_webm != '' ) && ! ( wp_is_mobile() && ! $show_video_on_mobile ) ) {
@@ -449,29 +457,22 @@ class bt_bb_section extends BT_BB_Element {
 }
 
 class BT_BB_YT_Video_Proxy {
-	public $prefix;
-	public $el_id;
-	function __construct( $prefix, $el_id ) {
-		$this->prefix = $prefix;
-		$this->el_id = $el_id;
+	public $player_id;
+	function __construct( $player_id ) {
+		$this->player_id = $player_id;
 	}
 	public function js_init() {
-		// wp_register_script( 'boldthemes-script-bt-bb-section-js-init', '' );
-		// wp_enqueue_script( 'boldthemes-script-bt-bb-section-js-init' );
-		// wp_add_inline_script( 'boldthemes-script-bt-bb-section-js-init', 'jQuery(function() { jQuery( "#' . esc_html( $this->el_id ) . ' .' . esc_html( $this->prefix ) . 'background_video_yt_inner" ).YTPlayer();});' );
-		// The id is author-controlled and this is script, not markup, so build the
-		// selector as a JSON string literal rather than concatenating it into one.
-		// esc_html() is the wrong tool inside a <script>: entities are not decoded
-		// there, so it turns a legitimate id into a broken selector while doing
-		// nothing about the characters that matter here.
-		$selector = wp_json_encode(
-			'#' . $this->el_id . ' .' . $this->prefix . 'background_video_yt_inner',
+		// Only ever the id this plugin generated for the div it rendered, see
+		// bt_bb_section::handle_shortcode(). Encoded for a <script> context all the
+		// same: esc_html() is the wrong tool here, entities are not decoded there.
+		$player_id = wp_json_encode(
+			(string) $this->player_id,
 			JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
 		);
-		if ( $selector === false ) {
+		if ( $player_id === false ) {
 			return;
 		}
-		wp_add_inline_script( 'bt_bb_yt', 'jQuery(function() { jQuery( ' . $selector . ' ).YTPlayer();});' );
-    }
+		wp_add_inline_script( 'bt_bb_yt', 'jQuery(function() { jQuery( document.getElementById( ' . $player_id . ' ) ).YTPlayer();});' );
+	}
 
 }

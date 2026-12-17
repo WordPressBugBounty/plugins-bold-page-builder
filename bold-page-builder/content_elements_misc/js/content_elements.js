@@ -173,6 +173,16 @@
 		});
 	};
 
+	// Every gallery lightbox shows images only. Magnific Popup lets a class on the
+	// item (mfp-inline, mfp-ajax, mfp-iframe) override the gallery's own type, and for
+	// an inline item it passes src to $(), which builds markup out of it. Both the
+	// class and data-src-full can be written by hand in post content, so the type is
+	// put back here, after Magnific Popup has read the class and before it uses it.
+	function bt_bb_lightbox_parse_image(item) {
+		item.type = 'image';
+		item.src = item.el.data('src-full');
+	}
+
 	// css image grid lighbox
 
 	window.bt_bb_init_css_image_grid_lightbox = function () {
@@ -184,7 +194,7 @@
 					enabled: true
 				},
 				callbacks: {
-					elementParse: function (item) { item.src = item.el.data('src-full'); }
+					elementParse: bt_bb_lightbox_parse_image
 				},
 				closeBtnInside: false,
 				fixedContentPos: false
@@ -219,9 +229,7 @@
 							enabled: true,
 						},
 						callbacks: {
-							elementParse: function (item) {
-								item.src = item.el.data("src-full");
-							},
+							elementParse: bt_bb_lightbox_parse_image,
 						},
 						closeBtnInside: false,
 						fixedContentPos: false,
@@ -898,9 +906,7 @@
 							enabled: true,
 						},
 						callbacks: {
-							elementParse: function (item) {
-								item.src = item.el.data("src-full");
-							},
+							elementParse: bt_bb_lightbox_parse_image,
 						},
 						closeBtnInside: false,
 						fixedContentPos: false,
@@ -961,9 +967,7 @@
 							enabled: true,
 						},
 						callbacks: {
-							elementParse: function (item) {
-								item.src = item.el.data("src-full");
-							},
+							elementParse: bt_bb_lightbox_parse_image,
 						},
 						closeBtnInside: false,
 						fixedContentPos: false,

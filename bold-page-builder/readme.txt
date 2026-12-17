@@ -2,8 +2,8 @@
 Contributors: boldthemes
 Tags: wordpress page builder, drag and drop, editor, page builder, site builder
 Requires at least: 5.0
-Tested up to: 7.0
-Stable tag: 5.9.13
+Tested up to: 7.2
+Stable tag: 5.9.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -139,6 +139,11 @@ Please report security bugs found in the source code of the Bold Page Builder pl
 8. Bold Page Builder - Settings
 
 == Changelog ==
+
+= 5.9.14 =
+* Security: the Section element now starts its YouTube background player only on the player it rendered itself, and the bundled player no longer builds page markup from its container setting, preventing a stored XSS where a player element written by hand into a post ran script for every visitor to the page (authenticated, content-editing users) — reported by Patchstack.
+* Security: the image grid, masonry grid and image slider lightboxes now always open their items as images, preventing a stored XSS where a gallery item written by hand into a post ran script when it was clicked (authenticated, content-editing users).
+* Security: the YouTube background player's "view on YouTube" button now only opens web addresses.
 
 = 5.9.13 =
 * Security: the Tabs element no longer splits its tabs apart on a character sequence an author can type, preventing a stored XSS where that sequence placed inside an HTML attribute made the tabs reassemble filtered markup into a working script that ran for every visitor to the page (authenticated, content-editing users) — reported by Patchstack. Tabs built by themes that still use the old format are filtered again after reassembly when the post author may not post unfiltered HTML.
